@@ -228,6 +228,7 @@
     }
 
     .link-card:focus-visible,
+    .beta-step-btn:focus-visible,
     .copy-pill:focus-visible,
     .channel-btn:focus-visible,
     .modal-close:focus-visible,
@@ -385,6 +386,137 @@
     .link-card:hover .card-arrow {
       transform: translateX(3px);
       color: var(--cyan);
+    }
+
+    /* StudyOMR 2-Step Android Play Beta Card */
+    .beta-card {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(30, 41, 59, 0.84) 55%, rgba(37, 99, 235, 0.16) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: var(--text-primary);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 8px 24px -10px rgba(2, 6, 23, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .beta-card__head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .beta-card__head .card-icon {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(56, 189, 248, 0.24));
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .pill-tag--beta {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6EE7B7;
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+
+    .beta-card__guide {
+      margin-top: 3px;
+      font-size: 0.74rem;
+      color: #CBD5E1;
+      letter-spacing: -0.015em;
+      line-height: 1.38;
+    }
+
+    .beta-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .beta-step-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #FFFFFF;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(15, 23, 42, 0.74);
+      transition:
+        transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        box-shadow 0.18s ease,
+        filter 0.18s ease;
+    }
+
+    .beta-step-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .beta-step-btn:active {
+      transform: scale(0.98);
+    }
+
+    .beta-step-btn--group {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(15, 23, 42, 0.82);
+    }
+
+    .beta-step-btn--group:hover {
+      border-color: var(--cyan);
+      background: rgba(30, 41, 59, 0.95);
+      box-shadow: 0 6px 16px -6px rgba(56, 189, 248, 0.35);
+    }
+
+    .beta-step-btn--play {
+      border-color: rgba(96, 165, 250, 0.55);
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
+    }
+
+    .beta-step-btn--play:hover {
+      border-color: var(--cyan);
+      filter: brightness(1.08);
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.7);
+    }
+
+    .beta-step-btn__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .beta-step-btn--group .beta-step-btn__top {
+      color: var(--cyan);
+    }
+
+    .beta-step-btn--play .beta-step-btn__top {
+      color: #DBEAFE;
+    }
+
+    .beta-step-btn__label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 340px) {
+      .beta-steps {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Official Channel Bar */
@@ -838,26 +970,47 @@
         </svg>
       </a>
 
-      <!-- 3. StudyOMR Android Beta Free Join (Google Group) -->
-      <a
-        class="link-card"
-        href="https://groups.google.com/g/studyomr-madeby-me-kr"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-track-target="study_omr_beta_group"
-      >
-        <span class="card-icon" aria-hidden="true">🤖</span>
-        <span class="card-body">
-          <span class="card-title-row">
-            <span class="card-title">StudyOMR 안드로이드 베타 무료 참여 (Google Group)</span>
-            <span class="pill-tag">BETA</span>
-          </span>
-          <span class="card-sub">구글 그룹 가입만으로 Android 베타 무료 체험</span>
-        </span>
-        <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
+      <!-- 3. StudyOMR Android Play Closed Beta (2-Step Flow) -->
+      <div class="beta-card" aria-label="StudyOMR 안드로이드 Play 비공개 베타 참여">
+        <div class="beta-card__head">
+          <span class="card-icon" aria-hidden="true">🤖</span>
+          <div class="card-body">
+            <div class="card-title-row">
+              <span class="card-title">StudyOMR 안드로이드 Play 비공개 베타</span>
+              <span class="pill-tag pill-tag--beta">PLAY BETA</span>
+            </div>
+            <p class="beta-card__guide">그룹 먼저 가입 후 Play 베타 참여 버튼 클릭 시 안드로이드 공식 설치 가능</p>
+          </div>
+        </div>
+        <div class="beta-steps">
+          <a
+            class="beta-step-btn beta-step-btn--group"
+            href="https://groups.google.com/g/studyomr-madeby-me-kr"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-target="study_omr_beta_group"
+          >
+            <span class="beta-step-btn__top">
+              <span>① 1단계 · 필수</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+            <span class="beta-step-btn__label">구글 그룹 가입</span>
+          </a>
+          <a
+            class="beta-step-btn beta-step-btn--play"
+            href="https://play.google.com/apps/testing/com.madebymekr.studyomr"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-target="study_omr_play_optin"
+          >
+            <span class="beta-step-btn__top">
+              <span>② 2단계 · 설치</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+            <span class="beta-step-btn__label">Play 스토어 베타 설치</span>
+          </a>
+        </div>
+      </div>
 
       <!-- 4. Card Manager Commercial Package (KMONG_URL or Built-in Modal) -->
       <button
