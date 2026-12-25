@@ -732,7 +732,7 @@
       <p class="tagline">불만 있으면 AI로 직접 만듭니다 · 실용 앱 &amp; 자동화</p>
     </header>
 
-    <!-- Main 4 Links -->
+    <!-- Main 5 Links -->
     <nav class="links" aria-label="공식 주요 링크">
       <!-- 1. Card Manager Free Demo -->
       <a
@@ -740,6 +740,7 @@
         href="https://madeby-me-kr.github.io/card-manager/"
         target="_blank"
         rel="noopener noreferrer"
+        data-track-target="card_manager_demo"
       >
         <span class="card-icon" aria-hidden="true">🔥</span>
         <span class="card-body">
@@ -760,6 +761,7 @@
         href="https://madeby-me-kr.github.io/study-omr/"
         target="_blank"
         rel="noopener noreferrer"
+        data-track-target="study_omr_demo"
       >
         <span class="card-icon" aria-hidden="true">📝</span>
         <span class="card-body">
@@ -773,13 +775,35 @@
         </svg>
       </a>
 
-      <!-- 3. Card Manager Commercial Package (KMONG_URL or Built-in Modal) -->
+      <!-- 3. StudyOMR Android Beta Free Join (Google Group) -->
+      <a
+        class="link-card"
+        href="https://groups.google.com/g/studyomr-madeby-me-kr"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track-target="study_omr_beta_group"
+      >
+        <span class="card-icon" aria-hidden="true">🤖</span>
+        <span class="card-body">
+          <span class="card-title-row">
+            <span class="card-title">StudyOMR 안드로이드 베타 무료 참여 (Google Group)</span>
+            <span class="pill-tag">BETA</span>
+          </span>
+          <span class="card-sub">구글 그룹 가입만으로 Android 베타 무료 체험</span>
+        </span>
+        <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+
+      <!-- 4. Card Manager Commercial Package (KMONG_URL or Built-in Modal) -->
       <button
         type="button"
         id="packageBtn"
         class="link-card"
         aria-haspopup="dialog"
         aria-controls="packageModal"
+        data-track-target="commercial_modal"
       >
         <span class="card-icon" aria-hidden="true">💳</span>
         <span class="card-body">
@@ -830,6 +854,7 @@
         href="https://www.youtube.com/@madeby_me_kr"
         target="_blank"
         rel="noopener noreferrer"
+        data-track-target="youtube"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
@@ -842,6 +867,7 @@
         href="https://www.instagram.com/madeby_me_kr/"
         target="_blank"
         rel="noopener noreferrer"
+        data-track-target="instagram"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
           <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
@@ -946,8 +972,75 @@
     // 카드매니저 상용 패키지 버튼 클릭 시 즉시 크몽으로 이동합니다.
     const KMONG_URL = "";
     const CONTACT_EMAIL = "awdfth170915@gmail.com";
+    const SUPABASE_RPC_URL = "https://gtbrikxybxvgmavpfkdq.supabase.co/rest/v1/rpc/log_hub_event";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YUt9P77bd1Aq2rR2TqSE3g_mLvS_LJW";
 
     (function () {
+      function cleanParam(val, fallback) {
+        if (!val || typeof val !== "string") return fallback;
+        const cleaned = val.trim().slice(0, 64);
+        return cleaned.length > 0 ? cleaned : fallback;
+      }
+
+      function getTrackingContext() {
+        let utmSource = "direct";
+        let utmMedium = "none";
+        let referrerHost = "";
+        try {
+          const params = new URLSearchParams(window.location.search);
+          utmSource = cleanParam(params.get("src") || params.get("utm_source"), "direct");
+          utmMedium = cleanParam(params.get("utm_medium") || params.get("med"), "none");
+        } catch (err) {}
+        try {
+          if (document.referrer) {
+            referrerHost = cleanParam(new URL(document.referrer).hostname, "");
+          }
+        } catch (err) {}
+        return {
+          page: cleanParam(window.location.pathname, "/"),
+          utmSource: utmSource,
+          utmMedium: utmMedium,
+          referrerHost: referrerHost
+        };
+      }
+
+      const trackingCtx = getTrackingContext();
+
+      function sendHubEvent(eventType, target) {
+        try {
+          if (typeof fetch !== "function") return;
+          fetch(SUPABASE_RPC_URL, {
+            method: "POST",
+            mode: "cors",
+            credentials: "omit",
+            keepalive: true,
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_PUBLISHABLE_KEY
+            },
+            body: JSON.stringify({
+              p_page: trackingCtx.page,
+              p_event_type: eventType,
+              p_target: target,
+              p_utm_source: trackingCtx.utmSource,
+              p_utm_medium: trackingCtx.utmMedium,
+              p_referrer_host: trackingCtx.referrerHost
+            })
+          }).catch(function () {});
+        } catch (err) {}
+      }
+
+      sendHubEvent("page_view", "hub_load");
+
+      document.querySelectorAll("[data-track-target]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          const target = el.getAttribute("data-track-target");
+          if (target) {
+            sendHubEvent("click", target);
+          }
+        });
+      });
+
       const packageBtn = document.getElementById("packageBtn");
       const modal = document.getElementById("packageModal");
       const closeModalBtn = document.getElementById("closeModalBtn");
