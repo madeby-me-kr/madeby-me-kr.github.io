@@ -519,6 +519,103 @@
       }
     }
 
+    /* Apps-in-Toss Official Launch Dual-Action Card */
+    .toss-card {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(49, 130, 246, 0.16) 0%, rgba(30, 41, 59, 0.84) 58%, rgba(56, 189, 248, 0.12) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      color: var(--text-primary);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 8px 24px -10px rgba(2, 6, 23, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .toss-card__head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .toss-card__head .card-icon {
+      background: linear-gradient(135deg, rgba(49, 130, 246, 0.42), rgba(56, 189, 248, 0.22));
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+
+    .pill-tag--toss {
+      background: rgba(49, 130, 246, 0.24);
+      color: #93C5FD;
+      border-color: rgba(96, 165, 250, 0.5);
+    }
+
+    .toss-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .toss-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      transition:
+        transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        filter 0.18s ease;
+    }
+
+    .toss-action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .toss-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .toss-action-btn--toss {
+      background: linear-gradient(135deg, #3182F6 0%, #1B64DA 100%);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      box-shadow: 0 6px 16px -6px rgba(49, 130, 246, 0.62);
+    }
+
+    .toss-action-btn--toss:hover {
+      filter: brightness(1.08);
+    }
+
+    .toss-action-btn--web {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #E2E8F0;
+    }
+
+    .toss-action-btn--web:hover {
+      border-color: var(--cyan);
+      color: #FFFFFF;
+      background: rgba(30, 41, 59, 0.96);
+    }
+
+    @media (max-width: 340px) {
+      .toss-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Official Channel Bar */
     .channels {
       width: 100%;
@@ -910,68 +1007,113 @@
         </svg>
       </a>
 
-      <!-- 1. Tangjin DNA Test Free Web App -->
-      <a
-        class="link-card"
-        href="https://madeby-me-kr.github.io/tangjin-dna/"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-track-target="tangjin_dna_demo"
-      >
-        <span class="card-icon" aria-hidden="true">🧬</span>
-        <span class="card-body">
-          <span class="card-title-row">
-            <span class="card-title">탕진 DNA 테스트 · 소비 궁합</span>
-            <span class="pill-tag">FREE</span>
-          </span>
-          <span class="card-sub">30초 소비 성향 · 친구 2인 궁합 · 공유 카드 무료 체험</span>
-        </span>
-        <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
+      <!-- 1. Tangjin DNA Test (Toss Official Launch + Free Web App) -->
+      <div class="toss-card" aria-label="탕진 DNA 테스트 · 소비 궁합">
+        <div class="toss-card__head">
+          <span class="card-icon" aria-hidden="true">🧬</span>
+          <div class="card-body">
+            <div class="card-title-row">
+              <span class="card-title">탕진 DNA 테스트 · 소비 궁합</span>
+              <span class="pill-tag pill-tag--toss">토스 앱 정식 출시</span>
+            </div>
+            <p class="card-sub">30초 소비 성향 · 친구 2인 궁합 · 토스 앱 검색 ‘탕진 DNA 테스트’</p>
+          </div>
+        </div>
+        <div class="toss-actions">
+          <a
+            class="toss-action-btn toss-action-btn--toss"
+            href="intoss://tangjin-dna"
+            data-target="tangjin_dna_toss"
+            data-track-target="tangjin_dna_toss"
+          >
+            <span>토스 앱 바로 열기</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="toss-action-btn toss-action-btn--web"
+            href="https://madeby-me-kr.github.io/tangjin-dna/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-target="tangjin_dna_demo"
+            data-track-target="tangjin_dna_demo"
+          >
+            <span>무료 웹 체험</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
 
-      <!-- 1. Overtime Receipt Free Web App -->
-      <a
-        class="link-card"
-        href="https://madeby-me-kr.github.io/overtime-receipt/"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-track-target="overtime_receipt_demo"
-      >
-        <span class="card-icon" aria-hidden="true">🧾</span>
-        <span class="card-body">
-          <span class="card-title-row">
-            <span class="card-title">야근 시급 영수증 (살까 말까 판독기)</span>
-            <span class="pill-tag">FREE</span>
-          </span>
-          <span class="card-sub">30초 진짜 시급 · 야근 환산 · 도발 영수증 무료 체험</span>
-        </span>
-        <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
+      <!-- 2. Overtime Receipt (Toss Official Launch + Free Web App) -->
+      <div class="toss-card" aria-label="야근 시급 영수증 (살까 말까 판독기)">
+        <div class="toss-card__head">
+          <span class="card-icon" aria-hidden="true">🧾</span>
+          <div class="card-body">
+            <div class="card-title-row">
+              <span class="card-title">야근 시급 영수증 (살까 말까 판독기)</span>
+              <span class="pill-tag pill-tag--toss">토스 앱 정식 출시</span>
+            </div>
+            <p class="card-sub">30초 진짜 시급 · 야근 환산 · 토스 앱 검색 ‘야근 시급 영수증’</p>
+          </div>
+        </div>
+        <div class="toss-actions">
+          <a
+            class="toss-action-btn toss-action-btn--toss"
+            href="intoss://yageun-receipt"
+            data-target="overtime_receipt_toss"
+            data-track-target="overtime_receipt_toss"
+          >
+            <span>토스 앱 바로 열기</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="toss-action-btn toss-action-btn--web"
+            href="https://madeby-me-kr.github.io/overtime-receipt/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-target="overtime_receipt_demo"
+            data-track-target="overtime_receipt_demo"
+          >
+            <span>무료 웹 체험</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
 
-      <!-- 2. Save Jar Free Web App -->
-      <a
-        class="link-card"
-        href="https://madeby-me-kr.github.io/save-jar/"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-track-target="save_jar_demo"
-      >
-        <span class="card-icon" aria-hidden="true">🐷</span>
-        <span class="card-body">
-          <span class="card-title-row">
-            <span class="card-title">소비 참기 저금통 (텅장 방어기)</span>
-            <span class="pill-tag">FREE</span>
-          </span>
-          <span class="card-sub">1초 절약 기록 · 도발 영수증 무료 체험</span>
-        </span>
-        <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
+      <!-- 3. Save Jar (Toss Official Launch + Free Web App) -->
+      <div class="toss-card" aria-label="소비참기 저금통 (텅장 방어기)">
+        <div class="toss-card__head">
+          <span class="card-icon" aria-hidden="true">🐷</span>
+          <div class="card-body">
+            <div class="card-title-row">
+              <span class="card-title">소비참기 저금통 (텅장 방어기)</span>
+              <span class="pill-tag pill-tag--toss">토스 앱 정식 출시</span>
+            </div>
+            <p class="card-sub">1초 절약 기록 · 도발 영수증 · 토스 앱 검색 ‘소비참기 저금통’</p>
+          </div>
+        </div>
+        <div class="toss-actions">
+          <a
+            class="toss-action-btn toss-action-btn--toss"
+            href="intoss://save-jar"
+            data-target="save_jar_toss"
+            data-track-target="save_jar_toss"
+          >
+            <span>토스 앱 바로 열기</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="toss-action-btn toss-action-btn--web"
+            href="https://madeby-me-kr.github.io/save-jar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-target="save_jar_demo"
+            data-track-target="save_jar_demo"
+          >
+            <span>무료 웹 체험</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
 
       <!-- 2. Card Manager Free Demo -->
       <a
