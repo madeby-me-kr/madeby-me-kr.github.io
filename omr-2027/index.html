@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 개편 OMR 무료 PDF · 9급 과목당 25문항 · 정보처리기사 4과목 80문항 — 불편해서만듦</title>
+  <meta name="description" content="2027년 시험 개편에 맞춘 OMR 연습 답안지 무료 PDF. 국가직 9급 과목당 25문항(4과목 100문항), 정보처리기사 필기 4과목 80문항. D-day 스터디 플래너(XLSX·PDF) 함께 제공." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="canonical" href="https://madeby-me-kr.github.io/omr-2027/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="불편해서만듦 (@madeby_me_kr)" />
+  <meta property="og:url" content="https://madeby-me-kr.github.io/omr-2027/" />
+  <meta property="og:title" content="2027 개편 OMR 무료 PDF · D-day 플래너" />
+  <meta property="og:description" content="9급 과목당 25문항 · 정보처리기사 필기 4과목 80문항 OMR 연습 답안지와 D-day 플래너 무료 다운로드" />
+  <meta property="og:image" content="https://madeby-me-kr.github.io/og-banner.jpg" />
+  <meta property="og:locale" content="ko_KR" />
+  <link rel="icon" type="image/jpeg" href="../avatar.jpg" />
+  <style>
+    :root {
+      --bg-base: #0F172A;
+      --surface: rgba(30, 41, 59, 0.72);
+      --surface-hover: rgba(37, 52, 77, 0.92);
+      --blue: #2563EB;
+      --cyan: #38BDF8;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --gold: #FBBF24;
+      --pink: #F472B6;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg-base); color: var(--text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -5%, rgba(37, 99, 235, 0.34), transparent 72%),
+        radial-gradient(circle at 85% 22%, rgba(56, 189, 248, 0.12), transparent 40%),
+        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      display: flex; justify-content: center;
+      padding: max(22px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+      line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; overflow-x: hidden;
+    }
+    .wrap { width: 100%; max-width: 480px; }
+    .back { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 13px; text-decoration: none; margin-bottom: 14px; }
+    .back:hover { color: var(--text-primary); }
+    .badge { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--gold); background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { font-size: 24px; line-height: 1.3; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 8px; }
+    h1 span { color: var(--cyan); }
+    .lead { color: var(--text-secondary); font-size: 14px; margin-bottom: 18px; }
+    .section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px; backdrop-filter: blur(10px); }
+    .section h2 { font-size: 15.5px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .change { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .change-row { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; background: rgba(15, 23, 42, 0.5); }
+    .change-row strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .change-row p { color: var(--text-secondary); font-size: 12.5px; }
+    .change-row .num { color: var(--cyan); font-weight: 800; }
+    .dl { display: flex; align-items: center; gap: 12px; width: 100%; text-decoration: none; color: var(--text-primary); background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 8px; transition: border-color .2s, background .2s, transform .2s; }
+    .dl:hover, .dl:focus-visible { border-color: var(--border-glow); background: var(--surface-hover); transform: translateY(-1px); outline: none; }
+    .dl-icon { font-size: 22px; flex-shrink: 0; width: 34px; text-align: center; }
+    .dl-body { flex: 1; min-width: 0; }
+    .dl-title { display: block; font-size: 14px; font-weight: 800; }
+    .dl-sub { display: block; font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+    .dl-tag { font-size: 11px; font-weight: 800; color: #0F172A; background: var(--cyan); padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
+    .dl-tag.xlsx { background: #4ADE80; }
+    .cta { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; padding: 14px; border-radius: var(--radius-md); margin-bottom: 8px; }
+    .cta-primary { background: linear-gradient(135deg, var(--blue), #1D4ED8); color: #fff; box-shadow: 0 10px 24px -8px rgba(37, 99, 235, .7); }
+    .cta-secondary { background: rgba(251, 191, 36, 0.12); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.4); }
+    .cta small { display: block; font-weight: 600; font-size: 12px; opacity: .85; margin-top: 2px; }
+    ol, ul { padding-left: 18px; color: var(--text-secondary); font-size: 13px; }
+    li { margin-bottom: 5px; }
+    .src a { color: var(--cyan); }
+    .notice { font-size: 12px; color: var(--text-secondary); }
+    .notice li { margin-bottom: 4px; }
+    footer { text-align: center; color: var(--text-muted); font-size: 11.5px; margin-top: 18px; }
+    footer a { color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../?src=omr2027_page" data-track-target="omr2027_back_hub">← 불편해서만듦 링크허브</a>
+    <span class="badge">무료 · 2027 개편 반영</span>
+    <h1>2027 개편 <span>OMR 무료 PDF</span><br />+ D-day 플래너</h1>
+    <p class="lead">2027년부터 문항 수가 바뀌어 기존 20문항 OMR 양식이 맞지 않습니다. 바뀐 형식대로 만든 A4 연습 답안지와 시험일에서 거꾸로 세는 플래너를 무료로 받으세요.</p>
+
+    <section class="section" aria-labelledby="h-change">
+      <h2 id="h-change">📌 무엇이 바뀌나요?</h2>
+      <div class="change">
+        <div class="change-row">
+          <strong>국가직 9급 공채</strong>
+          <p>과목당 <span class="num">20 → 25문항</span> · 4과목 100문항 · 110분<br />한국사는 한국사능력검정시험 3급 이상으로 대체<br />원서 접수 <span class="num">2027.1.25.~1.29.</span> · 필기 <span class="num">3.27.(토)</span></p>
+        </div>
+        <div class="change-row">
+          <strong>정보처리기사 필기</strong>
+          <p>2027.1.1.부터 <span class="num">5과목 → 4과목</span> · 과목당 20문항 · <span class="num">80문항</span> · 4지 택일<br />1회 필기 접수 <span class="num">2027.1.18.~1.21.</span> · CBT <span class="num">2.12.~3.2.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-dl">
+      <h2 id="h-dl">⬇️ 무료 다운로드</h2>
+      <a class="dl" href="files/omr-2027-gov9-4x25-100q.pdf" download="OMR_2027_국가직9급_4과목x25문항_100문항.pdf" data-track-target="omr2027_dl_gov9_100">
+        <span class="dl-icon" aria-hidden="true">📄</span>
+        <span class="dl-body"><span class="dl-title">9급 OMR · 4과목 × 25문항 (100문항)</span><span class="dl-sub">국어 · 영어 · 전문과목 2개 · A4 2쪽</span></span>
+        <span class="dl-tag">PDF</span>
+      </a>
+      <a class="dl" href="files/omr-2027-gov9-1x25-4rounds.pdf" download="OMR_2027_국가직9급_1과목25문항_회독용4회분.pdf" data-track-target="omr2027_dl_gov9_25x4">
+        <span class="dl-icon" aria-hidden="true">🔁</span>
+        <span class="dl-body"><span class="dl-title">9급 OMR · 1과목 25문항 회독용 (4회분)</span><span class="dl-sub">같은 과목을 4번 회독하며 점수 비교 · A4 1쪽</span></span>
+        <span class="dl-tag">PDF</span>
+      </a>
+      <a class="dl" href="files/omr-2027-ipe-4x20-80q.pdf" download="OMR_2027_정보처리기사필기_4과목x20문항_80문항.pdf" data-track-target="omr2027_dl_ipe_80">
+        <span class="dl-icon" aria-hidden="true">💻</span>
+        <span class="dl-body"><span class="dl-title">정보처리기사 필기 OMR · 4과목 80문항</span><span class="dl-sub">2027 과목명 반영 · 종이 풀이·채점 연습용 · A4 2쪽</span></span>
+        <span class="dl-tag">PDF</span>
+      </a>
+      <a class="dl" href="files/dday-planner-2027.pdf" download="2027_개편대응_D-day_스터디플래너_인쇄용.pdf" data-track-target="omr2027_dl_planner_pdf">
+        <span class="dl-icon" aria-hidden="true">🗓️</span>
+        <span class="dl-body"><span class="dl-title">D-day 스터디 플래너 (인쇄용)</span><span class="dl-sub">9급·정보처리기사 주간 달력 + 회독 점수표 · A4 6쪽</span></span>
+        <span class="dl-tag">PDF</span>
+      </a>
+      <a class="dl" href="files/dday-planner-2027.xlsx" download="2027_개편대응_D-day_스터디플래너.xlsx" data-track-target="omr2027_dl_planner_xlsx">
+        <span class="dl-icon" aria-hidden="true">📊</span>
+        <span class="dl-body"><span class="dl-title">D-day 스터디 플래너 (엑셀·구글 시트)</span><span class="dl-sub">시작일만 바꾸면 D-day 자동 계산 · 점수·평균 자동</span></span>
+        <span class="dl-tag xlsx">XLSX</span>
+      </a>
+    </section>
+
+    <section class="section" aria-labelledby="h-sheet">
+      <h2 id="h-sheet">🟩 구글 시트로 쓰는 법</h2>
+      <ol>
+        <li>XLSX 파일을 받아 구글 드라이브에 올립니다.</li>
+        <li>파일을 열고 위쪽의 <b>Google 스프레드시트로 열기</b>를 누릅니다. (또는 시트에서 파일 → 가져오기)</li>
+        <li>노란 칸의 시작일·시험일만 바꾸면 날짜와 D-day가 다시 계산됩니다.</li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="h-app">
+      <h2 id="h-app">📱 폰으로 바로 채점하고 싶다면</h2>
+      <a class="cta cta-primary" href="https://madeby-me-kr.github.io/study-omr/?src=omr2027" target="_blank" rel="noopener noreferrer" data-track-target="omr2027_studyomr_demo">
+        StudyOMR 무료 체험하기
+        <small>2027 9급 25문항 · 정보처리기사 80문항 프리셋 · 오답 풀이노트 이관</small>
+      </a>
+      <a class="cta cta-secondary" href="https://kmong.com/gig/986430" target="_blank" rel="noopener noreferrer" data-track-target="omr2027_kmong">
+        StudyOMR 이용권 크몽에서 보기
+        <small>크몽 안전결제 · 가격과 구성은 크몽 상세페이지 기준</small>
+      </a>
+    </section>
+
+    <section class="section" aria-labelledby="h-notice">
+      <h2 id="h-notice">ℹ️ 꼭 읽어 주세요</h2>
+      <ul class="notice">
+        <li>이 양식은 개인이 만든 <b>비공식 연습용</b> 양식입니다. 인사혁신처, 한국산업인력공단 등 시험 시행기관과 관계가 없으며, 실제 시험 답안지와 모양이 다를 수 있습니다.</li>
+        <li>기출문제, 교재 내용, 정답은 넣지 않았습니다. 빈 답안지와 일정표만 들어 있습니다.</li>
+        <li>정보처리기사 필기는 실제로 CBT(컴퓨터)로 치릅니다. 이 OMR은 종이로 풀고 채점하는 연습용입니다.</li>
+        <li>9급 시험의 세부 과목·선발 인원은 2027년 1월 초 인사혁신처 공고로 확정됩니다. 응시 전 반드시 공고 원문을 확인하세요.</li>
+        <li>개인 학습 목적의 인쇄·사용은 자유입니다. 파일을 그대로 다시 올려 판매하거나 배포하는 것은 삼가 주세요.</li>
+      </ul>
+      <p class="notice src" style="margin-top:10px;">공식 출처:
+        <a href="https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&amp;mode=view&amp;cntId=4360" target="_blank" rel="noopener noreferrer">인사혁신처 시험 일정 발표(2026.11.5.)</a> ·
+        <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148953239" target="_blank" rel="noopener noreferrer">9급 공채 시험 개편안(2025.7.3.)</a> ·
+        <a href="https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261100752" target="_blank" rel="noopener noreferrer">2027 국가기술자격 검정시행계획(고용노동부 공고 제2026-518호)</a> ·
+        <a href="https://www.q-net.or.kr/man004.do?ARTL_SEQ=5278328&amp;BOARD_ID=Q001&amp;gSite=Q&amp;id=man00402&amp;notiType=10" target="_blank" rel="noopener noreferrer">큐넷 2027 변경 종목 안내</a>
+      </p>
+    </section>
+
+    <footer>
+      불편해서만듦 · 비공식 연습용 양식<br />
+      <a href="../?src=omr2027_footer" data-track-target="omr2027_footer_hub">다른 무료 도구 보기</a>
+    </footer>
+  </main>
+
+  <script>
+    const SUPABASE_RPC_URL = "https://gtbrikxybxvgmavpfkdq.supabase.co/rest/v1/rpc/log_hub_event";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YUt9P77bd1Aq2rR2TqSE3g_mLvS_LJW";
+    (function () {
+      function cleanParam(val, fallback) {
+        if (!val || typeof val !== "string") return fallback;
+        const cleaned = val.trim().slice(0, 64);
+        return cleaned.length > 0 ? cleaned : fallback;
+      }
+      function getTrackingContext() {
+        let utmSource = "direct";
+        let utmMedium = "none";
+        let referrerHost = "";
+        try {
+          const params = new URLSearchParams(window.location.search);
+          utmSource = cleanParam(params.get("src") || params.get("utm_source"), "direct");
+          utmMedium = cleanParam(params.get("utm_medium") || params.get("med"), "none");
+        } catch (err) {}
+        try {
+          if (document.referrer) referrerHost = cleanParam(new URL(document.referrer).hostname, "");
+        } catch (err) {}
+        return { page: cleanParam(window.location.pathname, "/omr-2027/"), utmSource: utmSource, utmMedium: utmMedium, referrerHost: referrerHost };
+      }
+      const trackingCtx = getTrackingContext();
+      function sendHubEvent(eventType, target) {
+        try {
+          if (typeof fetch !== "function") return;
+          fetch(SUPABASE_RPC_URL, {
+            method: "POST",
+            mode: "cors",
+            credentials: "omit",
+            keepalive: true,
+            headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY },
+            body: JSON.stringify({
+              p_page: trackingCtx.page,
+              p_event_type: eventType,
+              p_target: target,
+              p_utm_source: trackingCtx.utmSource,
+              p_utm_medium: trackingCtx.utmMedium,
+              p_referrer_host: trackingCtx.referrerHost
+            })
+          }).catch(function () {});
+        } catch (err) {}
+      }
+      sendHubEvent("page_view", "omr2027_load");
+      document.querySelectorAll("[data-track-target]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          const target = el.getAttribute("data-track-target");
+          if (target) sendHubEvent("click", target);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
