@@ -70,6 +70,10 @@
     .dl-sub { display: block; font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
     .dl-tag { font-size: 11px; font-weight: 800; color: #0F172A; background: var(--cyan); padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
     .dl-tag.xlsx { background: #4ADE80; }
+    .dl-tag.scan { background: var(--gold); }
+    .scan-lead { color: var(--text-secondary); font-size: 12.5px; margin-bottom: 10px; }
+    .scan-steps { margin: 6px 0 12px; }
+    .scan-steps b { color: var(--text-primary); }
     .cta { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; padding: 14px; border-radius: var(--radius-md); margin-bottom: 8px; }
     .cta-primary { background: linear-gradient(135deg, var(--blue), #1D4ED8); color: #fff; box-shadow: 0 10px 24px -8px rgba(37, 99, 235, .7); }
     .cta-secondary { background: rgba(251, 191, 36, 0.12); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.4); }
@@ -130,6 +134,35 @@
         <span class="dl-icon" aria-hidden="true">📊</span>
         <span class="dl-body"><span class="dl-title">D-day 스터디 플래너 (엑셀·구글 시트)</span><span class="dl-sub">시작일만 바꾸면 D-day 자동 계산 · 점수·평균 자동</span></span>
         <span class="dl-tag xlsx">XLSX</span>
+      </a>
+    </section>
+
+    <section class="section" aria-labelledby="h-scan">
+      <h2 id="h-scan">📷 앱으로 찍어 채점되는 스캔용 PDF</h2>
+      <p class="scan-lead">네 모서리 검은 사각형과 형식 코드가 들어간 StudyOMR 촬영 채점용 답안지입니다. 위의 일반 PDF와 달리 사진을 찍으면 폰 안에서 바로 채점됩니다.</p>
+      <a class="dl" href="files/omr-2027-scan-gov9-4x25-100q.pdf" download="StudyOMR_스캔용_2027_국가직9급_4과목x25문항_100문항.pdf" data-track-target="omr2027_dl_scan_gov9_100">
+        <span class="dl-icon" aria-hidden="true">📷</span>
+        <span class="dl-body"><span class="dl-title">스캔용 9급 OMR · 4과목 × 25문항 (100문항)</span><span class="dl-sub">국어 · 영어 · 전문과목 2개 · A4 1쪽</span></span>
+        <span class="dl-tag scan">스캔</span>
+      </a>
+      <a class="dl" href="files/omr-2027-scan-ipe-4x20-80q.pdf" download="StudyOMR_스캔용_정보처리기사필기_4과목x20문항_80문항.pdf" data-track-target="omr2027_dl_scan_ipe_80">
+        <span class="dl-icon" aria-hidden="true">📷</span>
+        <span class="dl-body"><span class="dl-title">스캔용 정보처리기사 필기 OMR · 4과목 80문항</span><span class="dl-sub">2027 과목명 반영 · A4 1쪽</span></span>
+        <span class="dl-tag scan">스캔</span>
+      </a>
+      <a class="dl" href="files/omr-2027-scan-gov9-1x25-4rounds.pdf" download="StudyOMR_스캔용_2027_국가직9급_1과목25문항_회독용4회분.pdf" data-track-target="omr2027_dl_scan_gov9_25x4">
+        <span class="dl-icon" aria-hidden="true">📷</span>
+        <span class="dl-body"><span class="dl-title">스캔용 9급 OMR · 1과목 25문항 회독용 (4회분)</span><span class="dl-sub">1회독~4회독 한 장씩 · A4 4쪽</span></span>
+        <span class="dl-tag scan">스캔</span>
+      </a>
+      <ol class="scan-steps">
+        <li><b>인쇄</b> · A4에 <b>실제 크기(100%)</b>로 인쇄합니다.</li>
+        <li><b>연필로 마킹</b> · 진한 연필이나 컴퓨터용 사인펜으로 칸을 꽉 채웁니다.</li>
+        <li><b>StudyOMR에서 촬영</b> · 같은 시험 형식을 고르고 <b>📷 종이 답안 촬영 채점</b>을 누른 뒤, 폰을 세로로 들고 네 모서리가 다 보이게 찍습니다.</li>
+      </ol>
+      <a class="cta cta-primary" href="https://madeby-me-kr.github.io/study-omr/?src=omr2027_scan" target="_blank" rel="noopener noreferrer" data-track-target="omr2027_scan_studyomr_demo">
+        StudyOMR 무료 체험하기
+        <small>사진 채점은 폰 안에서 처리 · 확인이 필요한 문항은 따로 표시</small>
       </a>
     </section>
 
