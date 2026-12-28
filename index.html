@@ -1198,26 +1198,26 @@
         </div>
       </div>
 
-      <!-- 4. Card Manager Commercial Package (KMONG_URL or Built-in Modal) -->
-      <button
-        type="button"
+      <!-- 4. Card Manager Commercial Package (Kmong gig 983723) -->
+      <a
         id="packageBtn"
         class="link-card"
-        aria-haspopup="dialog"
-        aria-controls="packageModal"
+        href="https://kmong.com/gig/983723"
+        target="_blank"
+        rel="noopener noreferrer"
         data-track-target="commercial_modal"
       >
         <span class="card-icon" aria-hidden="true">💳</span>
         <span class="card-body">
           <span class="card-title-row">
-            <span class="card-title">카드매니저 상용 패키지 구매 안내 (₩19,000~)</span>
+            <span class="card-title">카드매니저 상용 패키지 크몽에서 구매하기 (₩19,000~)</span>
           </span>
-          <span class="card-sub">내 구글시트 100% 소유 · 월 구독료 ₩0</span>
+          <span class="card-sub">내 구글시트 100% 소유 · 월 구독료 ₩0 · 크몽 안전결제</span>
         </span>
         <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-      </button>
+      </a>
 
       <!-- 4. Report App Pain Point / Custom Automation Inquiry + One-click Copy -->
       <div class="link-card-split">
@@ -1370,9 +1370,9 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // 크몽 상품 오픈 후 아래 KMONG_URL에 주소를 입력하면
-    // 카드매니저 상용 패키지 버튼 클릭 시 즉시 크몽으로 이동합니다.
-    const KMONG_URL = "";
+    // 카드매니저 상용 패키지 크몽 판매 페이지 (서비스 ID 983723).
+    // 값이 비어 있으면 버튼이 내장 안내 모달을 엽니다.
+    const KMONG_URL = "https://kmong.com/gig/983723";
     const CONTACT_EMAIL = "awdfth170915@gmail.com";
     const SUPABASE_RPC_URL = "https://gtbrikxybxvgmavpfkdq.supabase.co/rest/v1/rpc/log_hub_event";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YUt9P77bd1Aq2rR2TqSE3g_mLvS_LJW";
@@ -1492,11 +1492,12 @@
         packageBtn.focus();
       }
 
-      packageBtn.addEventListener("click", function () {
+      packageBtn.addEventListener("click", function (event) {
         if (KMONG_URL && KMONG_URL.trim().length > 0) {
-          window.open(KMONG_URL.trim(), "_blank", "noopener,noreferrer");
+          // Native <a href target="_blank"> navigation to Kmong.
           return;
         }
+        event.preventDefault();
         openModal();
       });
 
