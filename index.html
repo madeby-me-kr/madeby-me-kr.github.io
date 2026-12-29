@@ -111,7 +111,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .avatar-ring {
@@ -184,6 +184,7 @@
       font-weight: 500;
       color: #CBD5E1;
       letter-spacing: -0.015em;
+      text-wrap: balance;
     }
 
     /* Hub Sections */
@@ -488,6 +489,7 @@
       color: #FFFFFF;
       letter-spacing: -0.025em;
       line-height: 1.32;
+      text-wrap: balance;
     }
 
     .pill-tag {
@@ -498,6 +500,7 @@
       font-size: 0.63rem;
       font-weight: 800;
       letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
       background: rgba(56, 189, 248, 0.16);
       color: var(--cyan);
       border: 1px solid rgba(56, 189, 248, 0.34);
@@ -516,11 +519,13 @@
     }
 
     .card-sub {
+      display: block;
       margin-top: 3px;
       font-size: 0.74rem;
       color: var(--text-secondary);
       letter-spacing: -0.015em;
       line-height: 1.36;
+      text-wrap: pretty;
     }
 
     .card-arrow {
@@ -994,6 +999,7 @@
       font-weight: 800;
       color: var(--cyan);
       letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
     .tier-desc {
@@ -1096,9 +1102,1255 @@
       transform: translate(-50%, 0);
     }
 
+    /* Unified Linear SVG Icon System (Lucide-style, per-card subtle studio tint) */
+    .card-icon svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .card-icon.card-icon--sky {
+      color: #38BDF8;
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+
+    .card-icon.card-icon--indigo {
+      color: #A5B4FC;
+      background: rgba(99, 102, 241, 0.16);
+      border-color: rgba(129, 140, 248, 0.38);
+    }
+
+    .card-icon.card-icon--emerald {
+      color: #34D399;
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .card-icon.card-icon--violet {
+      color: #C4B5FD;
+      background: rgba(139, 92, 246, 0.17);
+      border-color: rgba(167, 139, 250, 0.42);
+    }
+
+    .card-icon.card-icon--cyan {
+      color: #22D3EE;
+      background: rgba(6, 182, 212, 0.16);
+      border-color: rgba(34, 211, 238, 0.4);
+    }
+
+    .card-icon.card-icon--toss {
+      color: #60A5FA;
+      background: rgba(49, 130, 246, 0.18);
+      border-color: rgba(96, 165, 250, 0.42);
+    }
+
+    .card-icon.card-icon--rose {
+      color: #FDA4AF;
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(251, 113, 133, 0.38);
+    }
+
+    .card-icon.card-icon--amber {
+      color: #FCD34D;
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(251, 191, 36, 0.38);
+    }
+
+    .card-icon.card-icon--teal {
+      color: #5EEAD4;
+      background: rgba(20, 184, 166, 0.16);
+      border-color: rgba(45, 212, 191, 0.4);
+    }
+
+    .card-icon.card-icon--slate {
+      color: #CBD5E1;
+      background: rgba(148, 163, 184, 0.13);
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+
+    .group-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .group-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: var(--cyan);
+    }
+
+    .group-icon--toss {
+      color: #60A5FA;
+    }
+
+    .modal-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .modal-title .modal-icon,
+    .security-note .modal-icon {
+      color: var(--cyan);
+    }
+
+    .security-note .modal-icon {
+      margin-top: 1px;
+    }
+
+    /* Fact-based 1-line Trust Bar (2x2 clean grid on mobile, 1-line bar on PC) */
+    .trust-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      justify-content: center;
+      gap: 5px 14px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      border-radius: 13px;
+      background: rgba(15, 23, 42, 0.54);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .trust-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .trust-sep {
+      display: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* CRO Package Hierarchy (Target/Value line & Flagship Card Emphasis) */
+    .package-audience {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      letter-spacing: -0.015em;
+      line-height: 1.38;
+    }
+
+    .pill-tag--primary {
+      background: rgba(37, 99, 235, 0.32);
+      color: #BAE6FD;
+      border-color: rgba(56, 189, 248, 0.52);
+    }
+
+    .pill-tag--accent {
+      background: rgba(13, 148, 136, 0.24);
+      color: #99F6E4;
+      border-color: rgba(45, 212, 191, 0.48);
+    }
+
+    .package-card--primary {
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.24) 0%, rgba(15, 23, 42, 0.92) 72%, rgba(56, 189, 248, 0.12) 100%);
+      border-color: rgba(56, 189, 248, 0.46);
+      box-shadow:
+        0 10px 26px -10px rgba(37, 99, 235, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .package-card--primary:hover {
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.34) 0%, rgba(22, 34, 56, 0.96) 72%, rgba(56, 189, 248, 0.16) 100%);
+      border-color: var(--cyan);
+    }
+
+    .package-card--accent {
+      background: linear-gradient(145deg, rgba(13, 148, 136, 0.2) 0%, rgba(15, 23, 42, 0.9) 74%, rgba(56, 189, 248, 0.1) 100%);
+      border-color: rgba(45, 212, 191, 0.4);
+      box-shadow:
+        0 10px 24px -10px rgba(13, 148, 136, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .package-card--accent:hover {
+      background: linear-gradient(145deg, rgba(13, 148, 136, 0.28) 0%, rgba(22, 34, 56, 0.96) 74%, rgba(56, 189, 248, 0.14) 100%);
+      border-color: #5EEAD4;
+    }
+
+    /* Mobile-safe structural helpers & v3 Real-Screen Hybrid Thumbnails */
+    .profile-brand,
+    .profile-info,
+    .profile-title-line {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .profile-channels {
+      display: none;
+    }
+
+    .hero-open-pill,
+    .package-cta {
+      display: none;
+    }
+
+    .card-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .card-icon.card-icon--mini {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-icon.card-icon--mini svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .card-thumb,
+    .toss-thumb {
+      position: relative;
+      display: block;
+      width: 88px;
+      height: 55px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0B1426;
+      box-shadow: 0 4px 12px -4px rgba(2, 6, 23, 0.72);
+    }
+
+    .card-thumb img,
+    .toss-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      outline: 1px solid rgba(255, 255, 255, 0.12);
+      outline-offset: -1px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .link-card:hover .card-thumb img,
+    .toss-card:hover .toss-thumb img {
+      transform: scale(1.03);
+    }
+
+    .link-card.has-thumb {
+      padding: 10px 11px;
+      gap: 11px;
+    }
+
+    .link-card.has-thumb .card-body,
+    .toss-card.has-thumb .card-body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .toss-card.has-thumb .toss-card__head {
+      align-items: center;
+      gap: 11px;
+    }
+
+    /* Mobile ?src=... Spotlight: Only the single promoted card gets a large top 16:10 preview */
+    @media (max-width: 959px) {
+      .app-group.is-highlighted > .link-card.has-thumb,
+      .app-group.is-highlighted .card-highlighted.link-card.has-thumb {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 11px 12px 12px;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-thumb,
+      .app-group.is-highlighted .card-highlighted.link-card.has-thumb .card-thumb {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 12px;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-title,
+      .app-group.is-highlighted .card-highlighted.link-card.has-thumb .card-title {
+        font-size: 0.96rem;
+        font-weight: 800;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-sub,
+      .app-group.is-highlighted .card-highlighted.link-card.has-thumb .card-sub {
+        font-size: 0.78rem;
+        color: #CBD5E1;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-arrow,
+      .app-group.is-highlighted .card-highlighted.link-card.has-thumb .card-arrow {
+        display: none;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .hero-open-pill,
+      .app-group.is-highlighted .card-highlighted.link-card.has-thumb .hero-open-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        min-height: 40px;
+        padding: 9px 14px;
+        margin-top: 2px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #2563EB 0%, #0284C7 100%);
+        border: 1px solid rgba(125, 211, 252, 0.55);
+        color: #FFFFFF;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.65);
+      }
+
+      .app-group.is-highlighted .toss-card.card-highlighted.has-thumb .toss-card__head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .app-group.is-highlighted .toss-card.card-highlighted.has-thumb .toss-thumb {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 12px;
+      }
+    }
+
+    /* =====================================================================
+       PC Responsive Studio Bento Grid (@media min-width: 960px)
+       Mobile (<= 959px) stays 100% untouched above.
+       ===================================================================== */
+    @media (min-width: 960px) {
+      body {
+        padding: 18px 28px 36px;
+      }
+
+      .hub {
+        max-width: 1080px;
+        align-items: stretch;
+      }
+
+      /* 1) Compact 1-line Horizontal Studio Header */
+      .profile {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        gap: 20px;
+        padding: 11px 20px;
+        margin-bottom: 10px;
+        border-radius: var(--radius-xl);
+        background: rgba(15, 23, 42, 0.62);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow:
+          0 12px 30px -18px rgba(2, 6, 23, 0.85),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .trust-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: 12px;
+        padding: 6px 16px;
+        margin-bottom: 14px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.52);
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .trust-item {
+        font-size: 0.78rem;
+        color: #E2E8F0;
+      }
+
+      .trust-sep {
+        display: inline;
+      }
+
+      .profile-brand {
+        width: auto;
+        min-width: 0;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .avatar-ring {
+        width: 54px;
+        height: 54px;
+        padding: 2.5px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+        box-shadow:
+          0 0 0 3px rgba(56, 189, 248, 0.14),
+          0 8px 20px -6px rgba(37, 99, 235, 0.55);
+      }
+
+      .profile-info {
+        width: auto;
+        min-width: 0;
+        align-items: flex-start;
+        gap: 3px;
+      }
+
+      .profile-title-line {
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .brand-title {
+        font-size: 1.44rem;
+        margin-bottom: 0;
+        line-height: 1.12;
+      }
+
+      .handle-badge {
+        margin-bottom: 0;
+        padding: 3px 11px;
+        font-size: 0.74rem;
+      }
+
+      .tagline {
+        font-size: 0.84rem;
+        color: #CBD5E1;
+      }
+
+      .profile-channels {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .profile-channels .channel-btn {
+        padding: 9px 14px;
+        border-radius: 11px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        background: rgba(30, 41, 59, 0.68);
+        border-color: rgba(148, 163, 184, 0.22);
+      }
+
+      .profile-channels .channel-btn:hover {
+        background: rgba(37, 99, 235, 0.26);
+        border-color: rgba(56, 189, 248, 0.55);
+      }
+
+      /* 2) Section Headings & Rhythm */
+      .hub-section {
+        gap: 12px;
+      }
+
+      .hub-section + .hub-section {
+        margin-top: 26px;
+        padding-top: 22px;
+      }
+
+      .section-heading {
+        font-size: 0.96rem;
+        letter-spacing: -0.025em;
+      }
+
+      .section-note {
+        font-size: 0.72rem;
+        padding: 3px 10px;
+      }
+
+      /* 3) Unified Eyebrow Badge + Typography Rhythm Across All Cards */
+      .card-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .card-title-row .pill-tag {
+        order: -1;
+        padding: 2px 8px;
+        font-size: 0.64rem;
+        line-height: 1.25;
+      }
+
+      .card-sub {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.77rem;
+        line-height: 1.42;
+      }
+
+      /* 4) Free Apps Section — Default 2-Column Bento + 3-Column Toss */
+      .app-groups {
+        display: grid;
+        grid-template-columns: 1.08fr 1fr;
+        grid-template-rows: repeat(3, minmax(0, 1fr)) auto;
+        gap: 12px 16px;
+        align-items: stretch;
+      }
+
+      .app-group--grouped {
+        padding: 14px 14px 15px;
+        gap: 11px;
+        background: rgba(15, 23, 42, 0.58);
+        border-color: rgba(148, 163, 184, 0.18);
+      }
+
+      .group-meta {
+        padding: 0 3px 2px;
+      }
+
+      .group-title {
+        font-size: 0.85rem;
+      }
+
+      .group-caption {
+        font-size: 0.72rem;
+      }
+
+      /* Default placement (no ?src= spotlight) — v3 Visual App Showcase */
+      .app-groups:not(.has-spotlight) > [data-app="studyomr"] {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="studyomr"] .cards-stack {
+        flex: 1;
+        gap: 10px;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="studyomr"] .link-card.has-thumb {
+        padding: 11px 13px;
+        gap: 13px;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="studyomr"] .card-thumb {
+        width: 156px;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 10px;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="studyomr"] .card-icon--mini {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="studyomr"] .card-icon--mini svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="studyomr"] .beta-card {
+        padding: 12px 14px;
+        gap: 9px;
+        margin-top: auto;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="studyomr"] .beta-card .card-icon {
+        width: 38px;
+        height: 38px;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="studyomr"] .card-title {
+        font-size: 0.9rem;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="foldflow"] {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="cardmanager"] {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="gostop"] {
+        grid-column: 2;
+        grid-row: 3;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="foldflow"],
+      .app-groups:not(.has-spotlight) > [data-app="cardmanager"],
+      .app-groups:not(.has-spotlight) > [data-app="gostop"] {
+        display: flex;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="foldflow"] > .link-card,
+      .app-groups:not(.has-spotlight) > [data-app="cardmanager"] > .link-card,
+      .app-groups:not(.has-spotlight) > [data-app="gostop"] > .link-card {
+        flex: 1;
+        height: 100%;
+        padding: 13px 15px;
+        gap: 15px;
+        border-radius: 18px;
+        box-shadow:
+          0 10px 26px -12px rgba(2, 6, 23, 0.78),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="foldflow"] .card-thumb,
+      .app-groups:not(.has-spotlight) > [data-app="cardmanager"] .card-thumb,
+      .app-groups:not(.has-spotlight) > [data-app="gostop"] .card-thumb {
+        width: 176px;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 11px;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="foldflow"] .card-icon--mini,
+      .app-groups:not(.has-spotlight) > [data-app="cardmanager"] .card-icon--mini,
+      .app-groups:not(.has-spotlight) > [data-app="gostop"] .card-icon--mini {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="foldflow"] .card-icon--mini svg,
+      .app-groups:not(.has-spotlight) > [data-app="cardmanager"] .card-icon--mini svg,
+      .app-groups:not(.has-spotlight) > [data-app="gostop"] .card-icon--mini svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="foldflow"] .card-title,
+      .app-groups:not(.has-spotlight) > [data-app="cardmanager"] .card-title,
+      .app-groups:not(.has-spotlight) > [data-app="gostop"] .card-title {
+        font-size: 0.94rem;
+        font-weight: 800;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="foldflow"] .card-sub,
+      .app-groups:not(.has-spotlight) > [data-app="cardmanager"] .card-sub,
+      .app-groups:not(.has-spotlight) > [data-app="gostop"] .card-sub {
+        font-size: 0.77rem;
+        line-height: 1.42;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="toss"] {
+        grid-column: 1 / -1;
+        grid-row: 4;
+      }
+
+      /* Toss Mini-Apps 3-Column Visual Showcase (top 16:10 real preview + aligned dual buttons) */
+      [data-group-cards="toss"] {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 13px;
+        align-items: stretch;
+      }
+
+      .toss-card {
+        height: 100%;
+        justify-content: space-between;
+        padding: 12px 12px 13px;
+        gap: 11px;
+        border-radius: 16px;
+      }
+
+      .toss-card.has-thumb .toss-card__head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .toss-card.has-thumb .toss-thumb {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 10px;
+      }
+
+      .toss-card .card-icon--mini {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+      }
+
+      .toss-card .card-icon--mini svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .toss-card .card-title {
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+
+      .toss-card .card-sub {
+        font-size: 0.75rem;
+        line-height: 1.4;
+      }
+
+      .toss-actions {
+        margin-top: auto;
+        gap: 7px;
+      }
+
+      .toss-action-btn {
+        padding: 9px 7px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+
+      /* 5) ?src=... PC 2-Column Hero Showcase (Left Text+CTA / Right Large 16:10 Real Preview) */
+      .app-groups.has-spotlight {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 14px 16px;
+      }
+
+      .app-groups.has-spotlight > .app-group {
+        display: flex;
+      }
+
+      .app-groups.has-spotlight > .app-group.is-highlighted {
+        grid-column: 1 / -1;
+        order: 0;
+        padding: 16px 18px 18px;
+        gap: 12px;
+      }
+
+      .app-groups.has-spotlight .src-ribbon {
+        padding: 4px 12px;
+        font-size: 0.75rem;
+      }
+
+      /* Hero CTA pill for promoted single/sub cards on PC */
+      .app-group.is-highlighted > .link-card .hero-open-pill,
+      .app-group.is-highlighted .card-highlighted.link-card .hero-open-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        flex-shrink: 0;
+        height: 42px;
+        padding: 0 20px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #2563EB 0%, #0284C7 100%);
+        border: 1px solid rgba(125, 211, 252, 0.58);
+        color: #FFFFFF;
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.72);
+        transition: transform 0.16s ease, filter 0.16s ease;
+      }
+
+      .app-group.is-highlighted > .link-card:hover .hero-open-pill,
+      .app-group.is-highlighted .card-highlighted.link-card:hover .hero-open-pill {
+        filter: brightness(1.1);
+        transform: translateX(2px);
+      }
+
+      .app-group.is-highlighted > .link-card .card-arrow,
+      .app-group.is-highlighted .card-highlighted.link-card .card-arrow {
+        display: none;
+      }
+
+      /* 2-Column Hero Layout for highlighted single-card apps & highlighted StudyOMR sub-cards */
+      .app-group.is-highlighted > .link-card.has-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted.link-card.has-thumb {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 368px;
+        grid-template-rows: auto auto;
+        align-items: center;
+        gap: 14px 28px;
+        padding: 20px 22px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.34) 0%, rgba(15, 23, 42, 0.92) 70%, rgba(56, 189, 248, 0.14) 100%);
+        border-color: rgba(56, 189, 248, 0.5);
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-body,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted.link-card.has-thumb .card-body {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: end;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .hero-open-pill,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted.link-card.has-thumb .hero-open-pill {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: start;
+        justify-self: start;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted.link-card.has-thumb .card-thumb {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 12px;
+        box-shadow: 0 16px 34px -12px rgba(2, 6, 23, 0.85);
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-icon--mini,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted.link-card.has-thumb .card-icon--mini {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-icon--mini svg,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted.link-card.has-thumb .card-icon--mini svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-eyebrow,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted.link-card.has-thumb .card-eyebrow {
+        margin-bottom: 6px;
+        gap: 8px;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-title,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted.link-card.has-thumb .card-title {
+        font-size: 1.24rem;
+        font-weight: 800;
+        line-height: 1.28;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb .card-sub,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted.link-card.has-thumb .card-sub {
+        font-size: 0.88rem;
+        color: #CBD5E1;
+        margin-top: 6px;
+      }
+
+      /* Highlighted StudyOMR group (?src=ig_studyomr / ?src=ig_omr2027) */
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] {
+        display: grid;
+        grid-template-columns: 1fr 1.12fr;
+        gap: 12px;
+        align-items: stretch;
+      }
+
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted {
+        grid-column: 1 / -1;
+      }
+
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] > .link-card:not(.card-highlighted) {
+        height: 100%;
+        padding: 13px 15px;
+        gap: 14px;
+      }
+
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] > .link-card:not(.card-highlighted) .card-thumb {
+        width: 148px;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 10px;
+      }
+
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] > .beta-card {
+        height: 100%;
+        padding: 14px 16px;
+        justify-content: space-between;
+      }
+
+      /* Non-highlighted StudyOMR group inside spotlight mode: sleek full-width 3-col band */
+      .app-groups.has-spotlight > [data-app="studyomr"]:not(.is-highlighted) {
+        grid-column: 1 / -1;
+        order: 1;
+      }
+
+      .app-groups.has-spotlight > [data-app="studyomr"]:not(.is-highlighted) [data-group-cards="studyomr"] {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.18fr;
+        gap: 12px;
+        align-items: stretch;
+      }
+
+      .app-groups.has-spotlight > [data-app="studyomr"]:not(.is-highlighted) .link-card.has-thumb {
+        flex-direction: column;
+        align-items: stretch;
+        height: 100%;
+        padding: 12px 12px 13px;
+        gap: 10px;
+      }
+
+      .app-groups.has-spotlight > [data-app="studyomr"]:not(.is-highlighted) .link-card.has-thumb .card-thumb {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 10px;
+      }
+
+      .app-groups.has-spotlight > [data-app="studyomr"]:not(.is-highlighted) .link-card.has-thumb .card-arrow {
+        display: none;
+      }
+
+      .app-groups.has-spotlight > [data-app="studyomr"]:not(.is-highlighted) .beta-card {
+        height: 100%;
+        padding: 14px 15px;
+        justify-content: space-between;
+      }
+
+      /* Non-highlighted standalone apps in spotlight mode */
+      .app-groups.has-spotlight > [data-app="foldflow"]:not(.is-highlighted),
+      .app-groups.has-spotlight > [data-app="cardmanager"]:not(.is-highlighted),
+      .app-groups.has-spotlight > [data-app="gostop"]:not(.is-highlighted) {
+        order: 2;
+      }
+
+      .app-groups.has-spotlight > [data-app="foldflow"]:not(.is-highlighted) > .link-card,
+      .app-groups.has-spotlight > [data-app="cardmanager"]:not(.is-highlighted) > .link-card,
+      .app-groups.has-spotlight > [data-app="gostop"]:not(.is-highlighted) > .link-card {
+        flex: 1;
+        height: 100%;
+        padding: 13px 15px;
+        gap: 14px;
+        border-radius: 16px;
+      }
+
+      .app-groups.has-spotlight > [data-app="foldflow"]:not(.is-highlighted) .card-title,
+      .app-groups.has-spotlight > [data-app="cardmanager"]:not(.is-highlighted) .card-title,
+      .app-groups.has-spotlight > [data-app="gostop"]:not(.is-highlighted) .card-title {
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      /* 3 remaining single cards (studyomr or toss is spotlight) -> 3-col top-thumb showcase cards */
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="foldflow"]:not(.is-highlighted),
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="cardmanager"]:not(.is-highlighted),
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="gostop"]:not(.is-highlighted),
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="foldflow"]:not(.is-highlighted),
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="cardmanager"]:not(.is-highlighted),
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="gostop"]:not(.is-highlighted) {
+        grid-column: span 2;
+      }
+
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="foldflow"]:not(.is-highlighted) > .link-card,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="cardmanager"]:not(.is-highlighted) > .link-card,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="gostop"]:not(.is-highlighted) > .link-card,
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="foldflow"]:not(.is-highlighted) > .link-card,
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="cardmanager"]:not(.is-highlighted) > .link-card,
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="gostop"]:not(.is-highlighted) > .link-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 12px 14px;
+        gap: 10px;
+      }
+
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="foldflow"]:not(.is-highlighted) .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="cardmanager"]:not(.is-highlighted) .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="gostop"]:not(.is-highlighted) .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="foldflow"]:not(.is-highlighted) .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="cardmanager"]:not(.is-highlighted) .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="gostop"]:not(.is-highlighted) .card-thumb {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 10px;
+      }
+
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="foldflow"]:not(.is-highlighted) .card-arrow,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="cardmanager"]:not(.is-highlighted) .card-arrow,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] > [data-app="gostop"]:not(.is-highlighted) .card-arrow,
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="foldflow"]:not(.is-highlighted) .card-arrow,
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="cardmanager"]:not(.is-highlighted) .card-arrow,
+      .app-groups.has-spotlight[data-spotlight-app="toss"] > [data-app="gostop"]:not(.is-highlighted) .card-arrow {
+        display: none;
+      }
+
+      /* 2 remaining single cards (foldflow/cardmanager/gostop is spotlight) -> 2-col horizontal showcase cards */
+      .app-groups.has-spotlight[data-spotlight-app="foldflow"] > [data-app="cardmanager"],
+      .app-groups.has-spotlight[data-spotlight-app="foldflow"] > [data-app="gostop"],
+      .app-groups.has-spotlight[data-spotlight-app="cardmanager"] > [data-app="foldflow"],
+      .app-groups.has-spotlight[data-spotlight-app="cardmanager"] > [data-app="gostop"],
+      .app-groups.has-spotlight[data-spotlight-app="gostop"] > [data-app="foldflow"],
+      .app-groups.has-spotlight[data-spotlight-app="gostop"] > [data-app="cardmanager"] {
+        grid-column: span 3;
+      }
+
+      .app-groups.has-spotlight[data-spotlight-app="foldflow"] > [data-app="cardmanager"] .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="foldflow"] > [data-app="gostop"] .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="cardmanager"] > [data-app="foldflow"] .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="cardmanager"] > [data-app="gostop"] .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="gostop"] > [data-app="foldflow"] .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="gostop"] > [data-app="cardmanager"] .card-thumb {
+        width: 168px;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-radius: 10px;
+      }
+
+      /* Non-highlighted Toss group in spotlight mode -> bottom full width */
+      .app-groups.has-spotlight > [data-app="toss"]:not(.is-highlighted) {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+
+      /* 6) Kmong Packages Section — 3-Column Equal-Height Grid with Aligned Bottom Buttons */
+      #packages .cards-stack {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      #packages .link-card {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        height: 100%;
+        padding: 18px 18px 16px;
+        gap: 12px;
+        border-radius: 18px;
+      }
+
+      #packages .link-card .card-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #packages .link-card .card-icon,
+      #packages .link-card-split .card-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        font-size: 1.25rem;
+      }
+
+      #packages .card-icon svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      #packages .card-title {
+        font-size: 0.95rem;
+        font-weight: 800;
+        line-height: 1.36;
+      }
+
+      #packages .package-audience {
+        font-size: 0.78rem;
+        margin-top: 5px;
+      }
+
+      #packages .card-sub {
+        font-size: 0.76rem;
+        line-height: 1.42;
+        margin-top: 4px;
+      }
+
+      #packages .link-card .card-arrow {
+        display: none;
+      }
+
+      #packages .package-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        height: 36px;
+        width: 100%;
+        margin-top: 4px;
+        padding: 0 12px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.76);
+        border: 1px solid rgba(251, 191, 36, 0.34);
+        color: #FDE68A;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        white-space: nowrap;
+        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, filter 0.18s ease;
+      }
+
+      #packages .link-card:hover .package-cta {
+        background: rgba(251, 191, 36, 0.16);
+        border-color: rgba(251, 191, 36, 0.65);
+        color: #FEF3C7;
+      }
+
+      #packages .package-cta--primary {
+        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+        border: 1px solid rgba(125, 211, 252, 0.58);
+        color: #FFFFFF;
+        font-weight: 800;
+        box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.68);
+      }
+
+      #packages .link-card-split__main:hover .package-cta--primary {
+        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+        border-color: #BAE6FD;
+        color: #FFFFFF;
+        filter: brightness(1.08);
+      }
+
+      #packages .package-cta--accent {
+        background: linear-gradient(135deg, #0284C7 0%, #0D9488 100%);
+        border: 1px solid rgba(94, 234, 212, 0.5);
+        color: #FFFFFF;
+        font-weight: 800;
+        box-shadow: 0 8px 20px -6px rgba(13, 148, 136, 0.55);
+      }
+
+      #packages .link-card:hover .package-cta--accent {
+        background: linear-gradient(135deg, #0284C7 0%, #0D9488 100%);
+        border-color: #99F6E4;
+        color: #FFFFFF;
+        filter: brightness(1.08);
+      }
+
+      #packages .link-card-split {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+        height: 100%;
+        padding: 18px 18px 16px;
+        border-radius: 18px;
+      }
+
+      #packages .link-card-split__main {
+        flex: 1;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 0;
+      }
+
+      #packages .link-card-split__main .card-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #packages .package-cta--split {
+        width: calc(100% - 88px);
+      }
+
+      #packages #openPackageModalBtn {
+        position: absolute;
+        right: 18px;
+        bottom: 16px;
+        margin-right: 0;
+        width: 80px;
+        height: 36px;
+        padding: 0 10px;
+        justify-content: center;
+        border-radius: 10px;
+        font-size: 0.77rem;
+        background: rgba(15, 23, 42, 0.8);
+        border-color: rgba(56, 189, 248, 0.45);
+      }
+
+      #packages #openPackageModalBtn:hover {
+        background: rgba(56, 189, 248, 0.22);
+        border-color: var(--cyan);
+      }
+
+      /* 7) Contact Section & Footer (no duplicate channel bar on PC) */
+      #contact .channels {
+        display: none;
+      }
+
+      #contact .link-card-split {
+        padding: 3px 6px;
+        border-radius: 16px;
+      }
+
+      #contact .link-card-split__main {
+        padding: 13px 10px 13px 14px;
+      }
+
+      #contact .copy-pill {
+        padding: 9px 14px;
+        font-size: 0.78rem;
+      }
+
+      .footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        margin-top: 24px;
+        padding-top: 16px;
+        font-size: 0.76rem;
+      }
+    }
+
+    @media (min-width: 960px) and (max-width: 1079px) {
+      .app-groups:not(.has-spotlight) > [data-app="studyomr"] .card-thumb {
+        width: 132px;
+      }
+
+      .app-groups:not(.has-spotlight) > [data-app="foldflow"] .card-thumb,
+      .app-groups:not(.has-spotlight) > [data-app="cardmanager"] .card-thumb,
+      .app-groups:not(.has-spotlight) > [data-app="gostop"] .card-thumb {
+        width: 144px;
+      }
+
+      .app-group.is-highlighted > .link-card.has-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="studyomr"] [data-group-cards="studyomr"] .card-highlighted.link-card.has-thumb {
+        grid-template-columns: minmax(0, 1fr) 304px;
+        gap: 12px 20px;
+      }
+
+      .app-groups.has-spotlight[data-spotlight-app="foldflow"] > [data-app="cardmanager"] .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="foldflow"] > [data-app="gostop"] .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="cardmanager"] > [data-app="foldflow"] .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="cardmanager"] > [data-app="gostop"] .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="gostop"] > [data-app="foldflow"] .card-thumb,
+      .app-groups.has-spotlight[data-spotlight-app="gostop"] > [data-app="cardmanager"] .card-thumb {
+        width: 136px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
+      }
+      .link-card:hover .card-thumb img,
+      .toss-card:hover .toss-thumb img {
+        transform: none !important;
       }
     }
   </style>
@@ -1107,57 +2359,161 @@
   <main class="hub">
     <!-- Header -->
     <header class="profile">
-      <div class="avatar-ring">
-        <img
-          src="avatar.jpg"
-          alt="불편해서만듦 공식 마스코트"
-          class="avatar-img"
-          width="76"
-          height="76"
-          decoding="async"
-        />
+      <div class="profile-brand">
+        <div class="avatar-ring">
+          <img
+            src="avatar.jpg"
+            alt="불편해서만듦 공식 마스코트"
+            class="avatar-img"
+            width="76"
+            height="76"
+            decoding="async"
+          />
+        </div>
+        <div class="profile-info">
+          <div class="profile-title-line">
+            <h1 class="brand-title"><span class="hl">불</span>편해서<span class="hl">만</span>듦</h1>
+            <div class="handle-badge">
+              <span class="handle-dot" aria-hidden="true"></span>
+              <span>@madeby_me_kr</span>
+            </div>
+          </div>
+          <p class="tagline">불편해서 직접 만든 무료 웹앱·자동화 도구 — 설치·로그인 없이 바로 체험</p>
+        </div>
       </div>
-      <h1 class="brand-title"><span class="hl">불</span>편해서<span class="hl">만</span>듦</h1>
-      <div class="handle-badge">
-        <span class="handle-dot" aria-hidden="true"></span>
-        <span>@madeby_me_kr</span>
-      </div>
-      <p class="tagline">불만 있으면 AI로 직접 만듭니다 · 무료 체험부터 시작</p>
+
+      <nav class="profile-channels" aria-label="공식 채널 바로가기">
+        <a
+          class="channel-btn"
+          href="https://www.youtube.com/@madeby_me_kr"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-target="youtube"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+          </svg>
+          <span>YouTube</span>
+        </a>
+
+        <a
+          class="channel-btn"
+          href="https://www.instagram.com/madeby_me_kr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-target="instagram"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Instagram</span>
+        </a>
+
+        <a
+          class="channel-btn"
+          href="mailto:awdfth170915@gmail.com"
+          data-copy-email="awdfth170915@gmail.com"
+          data-allow-default="true"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+            <path d="M3.5 6l8.5 6.5L20.5 6" />
+          </svg>
+          <span>Email</span>
+        </a>
+      </nav>
     </header>
+
+    <!-- Fact-based 1-line Trust Bar -->
+    <div class="trust-bar" aria-label="서비스 신뢰 지표">
+      <span class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <span>토스 앱 정식 출시 3종</span>
+      </span>
+      <span class="trust-sep" aria-hidden="true">·</span>
+      <span class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <span>크몽 승인 3종</span>
+      </span>
+      <span class="trust-sep" aria-hidden="true">·</span>
+      <span class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <span>Play 베타 운영 중</span>
+      </span>
+      <span class="trust-sep" aria-hidden="true">·</span>
+      <span class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <span>설치·로그인 없음</span>
+      </span>
+    </div>
 
     <!-- Section 1: Free Apps First (Semantic section/article so search engines & extractors read free apps first) -->
     <section class="hub-section" id="free-apps" aria-labelledby="freeAppsHeading">
       <div class="section-head">
         <h2 id="freeAppsHeading" class="section-heading">무료 앱 바로 체험하기</h2>
-        <span class="section-note">설치·로그인 없음</span>
+        <span class="section-note">무료 8종</span>
       </div>
 
       <div class="app-groups" id="appGroups">
         <!-- Group 1: StudyOMR + 2027 OMR + Android Play Closed Beta -->
         <article class="app-group app-group--grouped" data-app="studyomr">
           <div class="group-meta">
-            <h3 class="group-title">📝 StudyOMR · 2027 OMR 시험 준비</h3>
-            <span class="group-caption">무료 웹 체험 &amp; 베타</span>
+            <h3 class="group-title">
+              <svg class="group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                <path d="m9 14 2 2 4-4" />
+              </svg>
+              <span>StudyOMR · 2027 OMR 시험 준비</span>
+            </h3>
+            <span class="group-caption">웹 체험 · PDF · 베타</span>
           </div>
 
           <div class="cards-stack" data-group-cards="studyomr">
             <!-- StudyOMR Free Web Trial -->
             <a
-              class="link-card link-card--featured"
+              class="link-card link-card--featured has-thumb"
               href="https://madeby-me-kr.github.io/study-omr/"
               target="_blank"
               rel="noopener noreferrer"
               data-subapp="studyomr-web"
               data-track-target="study_omr_demo"
             >
-              <span class="card-icon" aria-hidden="true">📝</span>
-              <span class="card-body">
-                <span class="card-title-row">
-                  <span class="card-title">StudyOMR · OMR 채점·오답노트 무료 웹 체험</span>
-                  <span class="pill-tag pill-tag--free">무료 체험</span>
-                </span>
-                <span class="card-sub">설치 없이 실제 OMR처럼 마킹·채점 → 틀린 문제만 원클릭 오답노트</span>
+              <span class="card-thumb">
+                <img
+                  src="thumbs/thumb-studyomr.webp"
+                  alt="StudyOMR 종이 OMR 인식과 88% 과목별 채점·오답노트 실화면"
+                  width="640"
+                  height="400"
+                  loading="eager"
+                  decoding="async"
+                />
               </span>
+              <span class="card-body">
+                <span class="card-eyebrow">
+                  <span class="card-icon card-icon--mini card-icon--sky" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                      <path d="m9 15 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span class="pill-tag pill-tag--free">무료 웹 체험</span>
+                </span>
+                <span class="card-title">StudyOMR · OMR 채점·오답노트</span>
+                <span class="card-sub">실제 OMR 마킹·채점 후 틀린 문제만 원클릭 오답노트</span>
+              </span>
+              <span class="hero-open-pill" aria-hidden="true"><span>바로 체험하기</span><span>↗</span></span>
               <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -1165,19 +2521,37 @@
 
             <!-- 2027 OMR Free PDF & D-day Planner -->
             <a
-              class="link-card"
+              class="link-card has-thumb"
               href="https://madeby-me-kr.github.io/omr-2027/?src=hub"
               data-subapp="omr2027"
               data-track-target="omr2027_free_pdf"
             >
-              <span class="card-icon" aria-hidden="true">🗂️</span>
+              <span class="card-thumb">
+                <img
+                  src="thumbs/thumb-omr2027.webp"
+                  alt="2027 개편 9급 25문항·정처기 80문항 A4 OMR 답안지와 무료 PDF 다운로드 화면"
+                  width="640"
+                  height="400"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
               <span class="card-body">
-                <span class="card-title-row">
-                  <span class="card-title">2027 개편 OMR 무료 PDF · D-day 플래너</span>
+                <span class="card-eyebrow">
+                  <span class="card-icon card-icon--mini card-icon--indigo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                      <path d="M12 18v-6" />
+                      <path d="m9 15 3 3 3-3" />
+                    </svg>
+                  </span>
                   <span class="pill-tag">무료 PDF</span>
                 </span>
-                <span class="card-sub">9급 과목당 25문항 · 정보처리기사 4과목 80문항 답안지 무료 다운로드</span>
+                <span class="card-title">2027 개편 OMR 답안지 · D-day 플래너</span>
+                <span class="card-sub">9급 25문항 · 정처기 4과목 80문항 인쇄·스캔용 답안지</span>
               </span>
+              <span class="hero-open-pill" aria-hidden="true"><span>무료 PDF 열기</span><span>↗</span></span>
               <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -1186,13 +2560,18 @@
             <!-- StudyOMR Android Play Closed Beta (2-Step Flow, opt-in focus before 1/10 beta close) -->
             <div class="beta-card" data-subapp="studyomr-beta" aria-label="StudyOMR 안드로이드 Play 비공개 베타 참여">
               <div class="beta-card__head">
-                <span class="card-icon" aria-hidden="true">🤖</span>
+                <span class="card-icon card-icon--emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                    <path d="M12 18h.01" />
+                  </svg>
+                </span>
                 <div class="card-body">
                   <div class="card-title-row">
                     <span class="card-title">StudyOMR 안드로이드 Play 비공개 베타</span>
                     <span class="pill-tag pill-tag--beta">PLAY BETA</span>
                   </div>
-                  <p class="beta-card__guide">비공개 베타 운영 중 · ① 구글 그룹 가입 후 ② Play 베타 테스터 참여 신청</p>
+                  <p class="beta-card__guide">① 구글 그룹 가입 후 ② Play 베타 테스터 참여 신청</p>
                 </div>
               </div>
               <div class="beta-steps">
@@ -1230,21 +2609,38 @@
         <!-- Group 2: FoldFlow v3.0 -->
         <article class="app-group" data-app="foldflow">
           <a
-            class="link-card link-card--featured"
+            class="link-card link-card--featured has-thumb"
             href="https://madeby-me-kr.github.io/foldflow/"
             target="_blank"
             rel="noopener noreferrer"
             data-target="foldflow_demo"
             data-track-target="foldflow_demo"
           >
-            <span class="card-icon" aria-hidden="true">🛋️</span>
+            <span class="card-thumb">
+              <img
+                src="thumbs/thumb-foldflow.webp"
+                alt="FoldFlow v3.0 3D 아이소메트릭 디오라마 룸과 폴드 펼침 180도 힌지 미리보기"
+                width="640"
+                height="400"
+                loading="eager"
+                decoding="async"
+              />
+            </span>
             <span class="card-body">
-              <span class="card-title-row">
-                <h3 class="card-title">FoldFlow v3.0 · 3D 디오라마 폴드 배경화면</h3>
+              <span class="card-eyebrow">
+                <span class="card-icon card-icon--mini card-icon--violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                  </svg>
+                </span>
                 <span class="pill-tag">v3.0 NEW</span>
               </span>
-              <p class="card-sub">3D 디오라마 룸 12종 · 소품 터치 굿락 폰꾸 · 144종 스튜디오 아이콘팩 무료 체험</p>
+              <h3 class="card-title">FoldFlow v3.0 · 3D 디오라마 폴드 배경화면</h3>
+              <p class="card-sub">룸 12종 · 소품 터치 굿락 폰꾸 · 144종 아이콘팩</p>
             </span>
+            <span class="hero-open-pill" aria-hidden="true"><span>바로 체험하기</span><span>↗</span></span>
             <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -1254,20 +2650,36 @@
         <!-- Group 3: Card Manager Free Demo -->
         <article class="app-group" data-app="cardmanager">
           <a
-            class="link-card"
+            class="link-card has-thumb"
             href="https://madeby-me-kr.github.io/card-manager/"
             target="_blank"
             rel="noopener noreferrer"
             data-track-target="card_manager_demo"
           >
-            <span class="card-icon" aria-hidden="true">🔥</span>
+            <span class="card-thumb">
+              <img
+                src="thumbs/thumb-cardmanager.webp"
+                alt="카드매니저 월급날 기준 N빵 차감 자동 정산 대시보드와 월별 결제 추이 실화면"
+                width="640"
+                height="400"
+                loading="eager"
+                decoding="async"
+              />
+            </span>
             <span class="card-body">
-              <span class="card-title-row">
-                <h3 class="card-title">카드매니저 무료 데모 바로 체험하기</h3>
+              <span class="card-eyebrow">
+                <span class="card-icon card-icon--mini card-icon--cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                  </svg>
+                </span>
                 <span class="pill-tag">LIVE DEMO</span>
               </span>
-              <p class="card-sub">설치 없이 월급날 정산 · N빵 차감 체험 · 내 구글시트에만 저장</p>
+              <h3 class="card-title">카드매니저 무료 데모</h3>
+              <p class="card-sub">월급날 정산·N빵 차감 체험 · 내 구글시트에만 저장</p>
             </span>
+            <span class="hero-open-pill" aria-hidden="true"><span>바로 체험하기</span><span>↗</span></span>
             <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -1277,21 +2689,43 @@
         <!-- Group 4: Apps-in-Toss 3 Mini-Apps (Deep Link + Free Web Dual Buttons) -->
         <article class="app-group app-group--grouped" data-app="toss">
           <div class="group-meta">
-            <h3 class="group-title">💙 토스 미니앱 3종 · 바로 실행 &amp; 무료 웹</h3>
+            <h3 class="group-title">
+              <svg class="group-icon group-icon--toss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span>토스 미니앱 3종 · 바로 실행 &amp; 무료 웹</span>
+            </h3>
             <span class="group-caption">토스 정식 출시</span>
           </div>
 
           <div class="cards-stack" data-group-cards="toss">
             <!-- Save Jar -->
-            <div class="toss-card" data-subapp="savejar" aria-label="소비참기 저금통 (텅장 방어기)">
+            <div class="toss-card has-thumb" data-subapp="savejar" aria-label="소비참기 저금통 (텅장 방어기)">
               <div class="toss-card__head">
-                <span class="card-icon" aria-hidden="true">🐷</span>
+                <div class="toss-thumb">
+                  <img
+                    src="thumbs/thumb-savejar.webp"
+                    alt="소비참기 저금통 절약 누적 금액과 도발 영수증 카드 실화면"
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <div class="card-body">
-                  <div class="card-title-row">
-                    <span class="card-title">소비참기 저금통 (텅장 방어기)</span>
-                    <span class="pill-tag pill-tag--toss">토스 앱 정식 출시</span>
+                  <div class="card-eyebrow">
+                    <span class="card-icon card-icon--mini card-icon--toss" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="8" cy="8" r="6" />
+                        <path d="M18.09 10.37A6 6 0 1 1 10.34 18" />
+                        <path d="M7 6h1v4" />
+                        <path d="m16.71 13.88.7.71-2.82 2.82" />
+                      </svg>
+                    </span>
+                    <span class="pill-tag pill-tag--toss">토스 정식</span>
                   </div>
-                  <p class="card-sub">1초 절약 기록 · 도발 영수증 · 토스 앱 검색 ‘소비참기 저금통’</p>
+                  <span class="card-title">소비참기 저금통 (텅장 방어기)</span>
+                  <p class="card-sub">1초 절약 기록 · 도발 영수증 · 토스 검색 가능</p>
                 </div>
               </div>
               <div class="toss-actions">
@@ -1301,7 +2735,7 @@
                   data-target="save_jar_toss"
                   data-track-target="save_jar_toss"
                 >
-                  <span>토스 앱 바로 열기</span>
+                  <span>토스 앱 열기</span>
                   <span aria-hidden="true">↗</span>
                 </a>
                 <a
@@ -1319,15 +2753,32 @@
             </div>
 
             <!-- Overtime Receipt -->
-            <div class="toss-card" data-subapp="overtime" aria-label="야근 시급 영수증 (살까 말까 판독기)">
+            <div class="toss-card has-thumb" data-subapp="overtime" aria-label="야근 시급 영수증 (살까 말까 판독기)">
               <div class="toss-card__head">
-                <span class="card-icon" aria-hidden="true">🧾</span>
+                <div class="toss-thumb">
+                  <img
+                    src="thumbs/thumb-overtime.webp"
+                    alt="야근 시급 영수증 진짜 시급 계산과 판독 영수증 실화면"
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <div class="card-body">
-                  <div class="card-title-row">
-                    <span class="card-title">야근 시급 영수증 (살까 말까 판독기)</span>
-                    <span class="pill-tag pill-tag--toss">토스 앱 정식 출시</span>
+                  <div class="card-eyebrow">
+                    <span class="card-icon card-icon--mini card-icon--toss" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                        <path d="M8 7h8" />
+                        <path d="M8 11h8" />
+                        <path d="M8 15h5" />
+                      </svg>
+                    </span>
+                    <span class="pill-tag pill-tag--toss">토스 정식</span>
                   </div>
-                  <p class="card-sub">30초 진짜 시급 · 야근 환산 · 토스 앱 검색 ‘야근 시급 영수증’</p>
+                  <span class="card-title">야근 시급 영수증 (살까 말까 판독기)</span>
+                  <p class="card-sub">30초 진짜 시급 · 야근 환산 · 토스 검색 가능</p>
                 </div>
               </div>
               <div class="toss-actions">
@@ -1337,7 +2788,7 @@
                   data-target="overtime_receipt_toss"
                   data-track-target="overtime_receipt_toss"
                 >
-                  <span>토스 앱 바로 열기</span>
+                  <span>토스 앱 열기</span>
                   <span aria-hidden="true">↗</span>
                 </a>
                 <a
@@ -1355,15 +2806,39 @@
             </div>
 
             <!-- Tangjin DNA Test -->
-            <div class="toss-card" data-subapp="tangjin" aria-label="탕진 DNA 테스트 · 소비 궁합">
+            <div class="toss-card has-thumb" data-subapp="tangjin" aria-label="탕진 DNA 테스트 · 소비 궁합">
               <div class="toss-card__head">
-                <span class="card-icon" aria-hidden="true">🧬</span>
+                <div class="toss-thumb">
+                  <img
+                    src="thumbs/thumb-tangjin.webp"
+                    alt="탕진 DNA 테스트 소비 성향 결과 카드와 2인 소비 궁합 실화면"
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
                 <div class="card-body">
-                  <div class="card-title-row">
-                    <span class="card-title">탕진 DNA 테스트 · 소비 궁합</span>
-                    <span class="pill-tag pill-tag--toss">토스 앱 정식 출시</span>
+                  <div class="card-eyebrow">
+                    <span class="card-icon card-icon--mini card-icon--toss" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 15c6.667-6 13.333 0 20-6" />
+                        <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" />
+                        <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" />
+                        <path d="m17 6-2.5-2.5" />
+                        <path d="m14 8-1-1" />
+                        <path d="m7 18 2.5 2.5" />
+                        <path d="m3.5 14.5.5.5" />
+                        <path d="m20 9 .5.5" />
+                        <path d="m6.5 12.5 1 1" />
+                        <path d="m16.5 10.5 1 1" />
+                        <path d="m10 16 1.5 1.5" />
+                      </svg>
+                    </span>
+                    <span class="pill-tag pill-tag--toss">토스 정식</span>
                   </div>
-                  <p class="card-sub">30초 소비 성향 · 친구 2인 궁합 · 토스 앱 검색 ‘탕진 DNA 테스트’</p>
+                  <span class="card-title">탕진 DNA 테스트 · 소비 궁합</span>
+                  <p class="card-sub">30초 소비 성향 · 친구 2인 궁합 · 토스 검색 가능</p>
                 </div>
               </div>
               <div class="toss-actions">
@@ -1373,7 +2848,7 @@
                   data-target="tangjin_dna_toss"
                   data-track-target="tangjin_dna_toss"
                 >
-                  <span>토스 앱 바로 열기</span>
+                  <span>토스 앱 열기</span>
                   <span aria-hidden="true">↗</span>
                 </a>
                 <a
@@ -1395,21 +2870,45 @@
         <!-- Group 5: GoStop Scoreboard Free Web App -->
         <article class="app-group" data-app="gostop">
           <a
-            class="link-card"
+            class="link-card has-thumb"
             href="https://madeby-me-kr.github.io/gostop-score/"
             target="_blank"
             rel="noopener noreferrer"
             data-target="gostop_score_demo"
             data-track-target="gostop_score_demo"
           >
-            <span class="card-icon" aria-hidden="true">🎴</span>
+            <span class="card-thumb">
+              <img
+                src="thumbs/thumb-gostop.webp"
+                alt="고스톱 점수판 3인 배수 계산기와 명절 결산 영수증 실화면"
+                width="640"
+                height="400"
+                loading="eager"
+                decoding="async"
+              />
+            </span>
             <span class="card-body">
-              <span class="card-title-row">
-                <h3 class="card-title">고스톱 점수판 · 명절 가족 화투 계산기</h3>
+              <span class="card-eyebrow">
+                <span class="card-icon card-icon--mini card-icon--rose" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="16" height="20" x="4" y="2" rx="2" />
+                    <line x1="8" x2="16" y1="6" y2="6" />
+                    <line x1="16" x2="16" y1="14" y2="18" />
+                    <path d="M16 10h.01" />
+                    <path d="M12 10h.01" />
+                    <path d="M8 10h.01" />
+                    <path d="M12 14h.01" />
+                    <path d="M8 14h.01" />
+                    <path d="M12 18h.01" />
+                    <path d="M8 18h.01" />
+                  </svg>
+                </span>
                 <span class="pill-tag">FREE</span>
               </span>
-              <p class="card-sub">2·3·4인 배수 자동 계산 · 최소 정산 · 영수증 공유 무료 체험</p>
+              <h3 class="card-title">고스톱 점수판 · 가족 화투 계산기</h3>
+              <p class="card-sub">2~4인 배수 자동 계산 · 최소 정산 · 영수증 공유</p>
             </span>
+            <span class="hero-open-pill" aria-hidden="true"><span>바로 체험하기</span><span>↗</span></span>
             <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -1434,21 +2933,30 @@
           rel="noopener noreferrer"
           data-track-target="study_omr_kmong"
         >
-          <span class="card-icon" aria-hidden="true">🎫</span>
+          <span class="card-icon card-icon--amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+              <path d="M13 5v2" />
+              <path d="M13 17v2" />
+              <path d="M13 11v2" />
+            </svg>
+          </span>
           <span class="card-body">
             <span class="card-title-row">
-              <span class="card-title">StudyOMR 이용권 크몽에서 구매하기 (₩5,000~)</span>
-              <span class="pill-tag pill-tag--kmong">크몽</span>
+              <span class="card-title">StudyOMR 이용권</span>
+              <span class="pill-tag pill-tag--kmong">크몽 · ₩5,000~</span>
             </span>
-            <span class="card-sub">실제 OMR 5종 채점 · 원클릭 오답노트 회독 · 크몽 안전결제</span>
+            <span class="package-audience">수험생 · OMR 5종 채점 &amp; 오답노트 회독</span>
+            <span class="card-sub">무료 체험 뒤 제한 없이 기출 회독할 때</span>
           </span>
+          <span class="package-cta" aria-hidden="true"><span>이용권 보기</span><span>↗</span></span>
           <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </a>
 
         <!-- Card Manager Commercial Package (Kmong gig 983723 + Preview Modal Trigger) -->
-        <div class="link-card-split">
+        <div class="link-card-split package-card--primary">
           <a
             id="packageBtn"
             class="link-card-split__main"
@@ -1457,14 +2965,21 @@
             rel="noopener noreferrer"
             data-track-target="commercial_modal"
           >
-            <span class="card-icon" aria-hidden="true">💳</span>
+            <span class="card-icon card-icon--sky" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="14" x="2" y="5" rx="2" />
+                <line x1="2" x2="22" y1="10" y2="10" />
+              </svg>
+            </span>
             <span class="card-body">
               <span class="card-title-row">
-                <span class="card-title">카드매니저 상용 패키지 크몽 (₩19,000~)</span>
-                <span class="pill-tag pill-tag--kmong">크몽</span>
+                <span class="card-title">카드매니저 상용 패키지</span>
+                <span class="pill-tag pill-tag--primary">주력 · ₩19,000~</span>
               </span>
-              <span class="card-sub">내 구글시트 100% 소유 · 월 구독료 ₩0 · 크몽 안전결제</span>
+              <span class="package-audience">직장인·맞벌이 · 내 구글시트 100% 소유, 월 구독료 ₩0</span>
+              <span class="card-sub">문자 자동 동기화 + 월급날·N빵 정산 원본 시트</span>
             </span>
+            <span class="package-cta package-cta--split package-cta--primary" aria-hidden="true"><span>패키지 구매하기</span><span>↗</span></span>
           </a>
           <button
             type="button"
@@ -1480,20 +2995,26 @@
 
         <!-- Custom Google Sheets Automation / AI Tool Dev on Kmong (gig 990049) -->
         <a
-          class="link-card"
+          class="link-card package-card--accent"
           href="https://kmong.com/gig/990049"
           target="_blank"
           rel="noopener noreferrer"
           data-track-target="custom_dev_kmong"
         >
-          <span class="card-icon" aria-hidden="true">🛠️</span>
+          <span class="card-icon card-icon--teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+          </span>
           <span class="card-body">
             <span class="card-title-row">
-              <span class="card-title">구글시트 자동화·AI 업무도구 맞춤 제작 (₩90,000~)</span>
-              <span class="pill-tag pill-tag--kmong">크몽</span>
+              <span class="card-title">구글시트·AI 업무도구 맞춤 제작</span>
+              <span class="pill-tag pill-tag--accent">맞춤 외주 · ₩90,000~</span>
             </span>
-            <span class="card-sub">구글시트 자동화 · AI 업무도구 · 웹앱 맞춤 제작 · 크몽 안전결제</span>
+            <span class="package-audience">소상공인·팀 담당자 · 반복 엑셀·정산 자동화 1:1 제작</span>
+            <span class="card-sub">시트 자동화 · AI 업무도구 · 전용 웹앱 견적 상담</span>
           </span>
+          <span class="package-cta package-cta--accent" aria-hidden="true"><span>맞춤 견적 문의하기</span><span>↗</span></span>
           <svg class="card-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -1513,7 +3034,11 @@
           class="link-card-split__main"
           href="mailto:awdfth170915@gmail.com?subject=%5B%EB%B6%88%ED%8E%B8%ED%95%B4%EC%84%9C%EB%A7%8C%EB%93%A4%5D%20%EB%B6%88%EB%A7%8C%20%EC%A0%9C%EB%B3%B4%20%2F%20%EB%AC%B8%EC%9D%98"
         >
-          <span class="card-icon" aria-hidden="true">💬</span>
+          <span class="card-icon card-icon--slate" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </span>
           <span class="card-body">
             <span class="card-title-row">
               <span class="card-title">불만 있는 앱 제보 · 맞춤 자동화 문의</span>
@@ -1605,7 +3130,13 @@
       <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <div>
-          <h2 id="modalTitle" class="modal-title">💳 카드매니저 상용 패키지 안내</h2>
+          <h2 id="modalTitle" class="modal-title">
+            <svg class="modal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="14" x="2" y="5" rx="2" />
+              <line x1="2" x2="22" y1="10" y2="10" />
+            </svg>
+            <span>카드매니저 상용 패키지 안내</span>
+          </h2>
           <p class="modal-sub">1회 구매 · 월 구독료 ₩0 · 거래 내역은 내 구글시트에 저장</p>
         </div>
         <button type="button" id="closeModalBtn" class="modal-close" aria-label="모달 닫기">×</button>
@@ -1638,7 +3169,10 @@
       </div>
 
       <div class="security-note">
-        <span aria-hidden="true">🔒</span>
+        <svg class="modal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
         <span><strong>내 구글 드라이브의 내 시트에만 저장</strong> — 거래 내역은 구매자 본인의 구글 스프레드시트에 저장되며, 판매자 서버로 수집·저장되지 않습니다.</span>
       </div>
 
@@ -1650,20 +3184,32 @@
           rel="noopener noreferrer"
           data-track-target="commercial_modal"
         >
-          <span>💳 크몽에서 카드매니저 패키지 보기</span>
+          <svg class="modal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="5" rx="2" />
+            <line x1="2" x2="22" y1="10" y2="10" />
+          </svg>
+          <span>크몽에서 카드매니저 패키지 보기</span>
         </a>
         <a
           class="modal-btn modal-btn--secondary"
           href="mailto:awdfth170915@gmail.com?subject=%5B%EC%B9%B4%EB%93%9C%EB%A7%A4%EB%8B%88%EC%A0%80%5D%20%EC%83%81%EC%9A%A9%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EA%B5%AC%EB%A7%A4%20%EB%AC%B8%EC%9D%98"
         >
-          <span>📧 awdfth170915@gmail.com 구매 문의하기</span>
+          <svg class="modal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>awdfth170915@gmail.com 구매 문의하기</span>
         </a>
         <button
           type="button"
           class="modal-btn modal-btn--secondary"
           data-copy-email="awdfth170915@gmail.com"
         >
-          <span>📋 문의 이메일 복사 (awdfth170915@gmail.com)</span>
+          <svg class="modal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </svg>
+          <span>문의 이메일 복사 (awdfth170915@gmail.com)</span>
         </button>
       </div>
     </div>
@@ -1746,6 +3292,8 @@
         if (container.firstElementChild !== group) {
           container.insertBefore(group, container.firstElementChild);
         }
+        container.classList.add("has-spotlight");
+        container.setAttribute("data-spotlight-app", matched.app);
         group.classList.add("is-highlighted");
         group.setAttribute("data-src-highlighted", "true");
 
