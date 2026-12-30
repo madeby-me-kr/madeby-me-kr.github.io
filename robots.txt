@@ -1,0 +1,7 @@
+# robots.txt for https://madeby-me-kr.github.io/
+# 모든 검색엔진(Googlebot, Yeti/Naver, Bingbot) 및 AI 검색 크롤러(OAI-SearchBot, PerplexityBot, Claude-SearchBot 등) 허용
+
+User-agent: *
+Allow: /
+
+Sitemap: https://madeby-me-kr.github.io/sitemap.xml

@@ -1,0 +1,28 @@
+# 불편해서만듦 (@madeby_me_kr)
+
+> 비전공 직장인이 일상의 불편을 해결하기 위해 직접 만든 무료 웹앱·생활 유틸리티 모음입니다. 모든 웹 체험 도구는 별도 설치나 로그인 없이 브라우저에서 바로 사용할 수 있습니다.
+
+## 공식 링크허브
+- [불편해서만듦 공식 링크허브](https://madeby-me-kr.github.io/): 무료 웹앱 8종 바로 체험, 공식 채널(YouTube·Instagram·이메일), 상용 패키지 및 맞춤 제작 안내(크몽 연결 포함)를 한곳에서 제공합니다.
+- [개인정보처리방침](https://madeby-me-kr.github.io/privacy.html): 공식 링크허브 개인정보처리방침 및 비개인정보 익명 클릭 집계 안내.
+
+## 무료 웹앱 8종
+
+### 시험·학습 도구
+- [2027 개편 OMR 무료 PDF + D-day 플래너](https://madeby-me-kr.github.io/omr-2027/): 2027년 시험 개편을 반영한 국가직 9급(과목당 25문항, 4과목 100문항) 및 정보처리기사 필기(4과목 80문항) A4 연습 답안지 PDF와 D-day 스터디 플래너(XLSX·PDF)를 무료로 제공합니다.
+- [StudyOMR 무료 웹](https://madeby-me-kr.github.io/study-omr/): 브라우저에서 실제 OMR 마킹·채점과 틀린 문제 오답노트 정리를 체험할 수 있는 무료 OMR 풀이노트 웹앱입니다. 2027 국가직 9급(4과목×25문항)과 정보처리기사(4과목 80문항) 프리셋을 지원합니다.
+
+### 생활·정산·유틸리티
+- [고스톱 점수판](https://madeby-me-kr.github.io/gostop-score/): 오프라인 가족·친목 화투 놀이(2인 맞고, 3인 고스톱, 4인 광팔기)의 점수와 배수(고·광박·피박·멍박·흔들기·나가리·광팔기)를 자동 계산하고 최소 정산 요약과 결산 영수증 카드로 정리하는 무료 웹 계산기입니다.
+- [카드매니저 무료 데모](https://madeby-me-kr.github.io/card-manager/): 가상 샘플 데이터로 월급날 기준 카드 정산·예산 관리·N빵 차감·통계 화면을 체험할 수 있는 모바일 PWA 데모입니다. 상용 버전은 사용자 본인의 구글 시트와 연동해 사용합니다.
+- [FoldFlow v3.0](https://madeby-me-kr.github.io/foldflow/): 폴더블폰(접힘·펼침) 화면에 맞춘 3D 아이소메트릭 디오라마 라이브 배경화면 12종, 소품 터치 굿락 홈업(Home Up) 폰꾸 가이드, 2026 스튜디오 아이콘팩 144종을 체험할 수 있는 웹 스튜디오입니다.
+
+### 소비·절약 미니앱 (토스 미니앱 & 무료 웹)
+- [소비 참기 저금통](https://madeby-me-kr.github.io/save-jar/): 충동 소비를 참았을 때 절약 금액을 가볍게 기록하는 30초 초경량 생활 절약 유틸리티입니다.
+- [야근 시급 영수증](https://madeby-me-kr.github.io/overtime-receipt/): 내 시급과 사고 싶은 물건의 가격을 입력해 필요한 노동시간을 계산하고 영수증 카드로 저장하는 소비 판단 도우미입니다.
+- [탕진 DNA 테스트](https://madeby-me-kr.github.io/tangjin-dna/): 5문항으로 소비 성향을 진단하고 친구와의 소비 궁합 점수 및 공유 카드를 확인하는 무료 웹 테스트입니다.
+
+## 공식 채널 및 문의
+- YouTube: https://www.youtube.com/@madeby_me_kr
+- Instagram: https://www.instagram.com/madeby_me_kr/
+- Email: awdfth170915@gmail.com
